@@ -8,10 +8,12 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
+    text = LINE.strip()
+    assert text and 1 <= len(text) <= 160, len(text)
+    assert "\n" not in text
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+        fh.write(text)
 
 
 if __name__ == "__main__":
